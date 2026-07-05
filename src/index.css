@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b1220;
+  --color-ink-2: #101a2e;
+  --color-ink-3: #17233b;
+  --color-line: #223050;
+  --color-slatex: #8b97ac;
+  --color-mist: #dfe5ee;
+  --color-paper: #f4f1ec;
+  --color-paper-2: #ebe6de;
+  --color-copper: #c6784a;
+  --color-copper-2: #e0956b;
+  --color-copper-deep: #9e5b33;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Sora", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-ink);
+  color: var(--color-mist);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-copper);
+  color: #fff;
+}
+
+/* ---- flowing water lines ---- */
+@keyframes flow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -600; }
+}
+.flow-line {
+  stroke-dasharray: 10 22;
+  animation: flow 26s linear infinite;
+}
+.flow-line.slow { animation-duration: 40s; }
+.flow-line.fast { animation-duration: 18s; }
+
+/* ---- marquee ---- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+
+/* ---- pulse ring for emergency ---- */
+@keyframes ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+.pulse-ring::before,
+.pulse-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-copper);
+  animation: ring 2.4s ease-out infinite;
+}
+.pulse-ring::after { animation-delay: 1.2s; }
+
+/* thin scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-ink); }
+::-webkit-scrollbar-thumb { background: var(--color-ink-3); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-copper-deep); }
